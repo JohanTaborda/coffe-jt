@@ -19,7 +19,9 @@ export function initMenu(): void {
       },
     });
 
-    // Cada tarjeta empieza STAGGER segundos después de la anterior.
+    // Cada tarjeta empieza STAGGER segundos después de la anterior. Se posiciona cada
+    // tween a mano (en vez de `stagger`) para que el inicio de cada tarjeta sea distinto
+    // y consultable por separado.
     cards.forEach((card, i) => {
       timeline.from(
         card,

@@ -114,6 +114,12 @@
   padding-block: calc(var(--header-h) + 0.5rem) 1rem;
 }
 
+/* El pin empieza cuando la sección toca el borde superior (start: 'top top'): sin margen
+   de desplazamiento, para que al navegar aquí no haya un salto antes de fijarse. */
+section[id].proceso--pin {
+  scroll-margin-top: 0;
+}
+
 .proceso--pin .proceso__progress {
   display: block;
 }
@@ -148,6 +154,33 @@
 
 .proceso--pin .proceso__number {
   font-size: 2rem;
+}
+
+/* Celular con pin: todo debe caber en 100svh (p. ej. 320 × 568) sin cortarse bajo el encabezado.
+   Se compacta el título, se reduce la ilustración y se omiten la intro y el número decorativo
+   (la intro sigue en el DOM para lectores de pantalla; los pasos se leen en la lista). */
+@media (max-width: 767px) {
+  .proceso--pin .proceso__header h2 {
+    font-size: 1.75rem;
+  }
+
+  .proceso--pin .proceso__intro {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .proceso--pin .proceso__art svg {
+    height: min(22svh, 12rem);
+  }
+
+  .proceso--pin .proceso__number {
+    display: none;
+  }
 }
 
 @media (min-width: 768px) {

@@ -41,13 +41,15 @@ export function initProcess(): (() => void) | void {
     onUpdate: () => setActive(Math.min(last, Math.floor(timeline.time() + HOLD + 0.05))),
   });
 
-  // El paso 1 ya está visible. El paso i entra en [i-1+HOLD, i] y el anterior se atenúa (nunca bajo .65).
+  // El paso 1 ya está visible. El paso i entra en [i-1+HOLD, i] y el anterior sale por completo
+  // (opacity 0): los pasos comparten celda y no tienen fondo, así que si el saliente se quedara
+  // visible se superpondría con el activo y la sección sería ilegible.
   steps.forEach((step, i) => {
     if (i === 0) return;
     const at = i - 1 + HOLD;
     const duration = 1 - HOLD;
     timeline.fromTo(step, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration, ease: 'power1.out' }, at);
-    timeline.to(steps[i - 1], { opacity: 0.65, y: -16, duration, ease: 'power1.out' }, at);
+    timeline.to(steps[i - 1], { opacity: 0, y: -16, duration, ease: 'power1.out' }, at);
   });
 
   if (fill) {
