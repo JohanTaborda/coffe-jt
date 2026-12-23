@@ -40,6 +40,8 @@
   background: none;
   color: var(--color-crema);
   cursor: pointer;
+  /* El nav móvil mide 0 de ancho (su lista es absoluta): el botón se alinea al borde derecho */
+  margin-left: auto;
 }
 
 .nav-toggle__bar {
@@ -47,7 +49,12 @@
   width: 22px;
   height: 2px;
   background: currentColor;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-toggle__bar {
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
 }
 
 .nav-toggle.is-open .nav-toggle__bar:nth-child(1) {

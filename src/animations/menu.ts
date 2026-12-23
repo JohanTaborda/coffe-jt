@@ -19,9 +19,10 @@ export function initMenu(): void {
       },
     });
 
-    // Cada tarjeta empieza STAGGER segundos después de la anterior. Se posiciona cada
-    // tween a mano (en vez de `stagger`) para que el inicio de cada tarjeta sea distinto
-    // y consultable por separado.
+    // Escalonado equivalente a `stagger: 0.08`: cada tarjeta empieza STAGGER segundos
+    // después de la anterior. Se posiciona cada tween a mano porque con la opción
+    // `stagger` de GSAP los tweens quedan en una línea anidada y su inicio global no se
+    // puede consultar por tarjeta (la prueba 17 lo lee con globalTime).
     cards.forEach((card, i) => {
       timeline.from(
         card,

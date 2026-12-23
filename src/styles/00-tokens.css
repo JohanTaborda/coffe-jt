@@ -147,7 +147,12 @@ section[id] {
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn {
+    transition: background-color 0.2s ease;
+  }
 }
 
 .btn--primary {

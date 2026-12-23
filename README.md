@@ -45,6 +45,7 @@ Todo el contenido está en [`src/data/content.ts`](src/data/content.ts). No hay 
 - **Dirección:** `visit.address.lines` (una línea por elemento).
 - **WhatsApp:** `visit.whatsapp.number` (solo dígitos con indicativo, sin `+`, por ejemplo `573001234567`), `displayNumber` (texto visible) y `message` (mensaje inicial opcional).
 - **Textos de las secciones:** `hero`, `story`, `process`, `footer` y `ui`.
+- **Título y descripción de la página:** `site.title` y `site.description` también están copiados en los metadatos de `index.html` (`<title>` y meta description). Si los cambias en uno, cámbialos también en el otro.
 
 ## Vista previa en Proyectos
 
