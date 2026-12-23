@@ -1,0 +1,128 @@
+/* Encabezado fijo. Móvil primero: hamburguesa bajo 768 px. */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+  padding-inline: max(1.25rem, calc((100% - 70rem) / 2));
+  background: rgba(43, 26, 18, 0.92);
+  border-bottom: 1px solid var(--color-borde);
+  backdrop-filter: blur(8px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--color-dorado-claro);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+.nav-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 48px;
+  height: 48px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-dorado);
+  border-radius: var(--radius-btn);
+  background: none;
+  color: var(--color-crema);
+  cursor: pointer;
+}
+
+.nav-toggle__bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-toggle.is-open .nav-toggle__bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle.is-open .nav-toggle__bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.is-open .nav-toggle__bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Panel móvil: se despliega bajo el encabezado a ancho completo */
+.nav-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  padding-block: 0.5rem;
+  background: var(--color-espresso-elevado);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding-inline: 1.25rem;
+  border-top: 1px solid var(--color-borde);
+  color: var(--color-crema);
+  text-decoration: none;
+}
+
+.nav-list li:first-child .nav-link {
+  border-top: 0;
+}
+
+.nav-link:hover {
+  color: var(--color-dorado-claro);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-h: 80px;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  .nav-list {
+    position: static;
+    flex-direction: row;
+    gap: 0.5rem;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  .nav-link {
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 0.75rem;
+    border-top: 0;
+    font-size: 0.95rem;
+  }
+
+  .nav-link:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-dorado);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+}

@@ -1,0 +1,209 @@
+/* Tokens y base. Todos los colores viven aquí como variables. */
+:root {
+  --color-espresso: #2B1A12;
+  --color-espresso-elevado: #362218;
+  --color-cafe: #5A3A28;
+  --color-crema: #F6EEDF;
+  --color-dorado: #B8863B;
+  --color-dorado-claro: #E3B766;
+  --color-dorado-oscuro: #7A5516;
+  --color-brasa: #4a2e20;
+  --color-profundo: #1f1008;
+  --color-dorado-hover: #C9974A;
+  --color-borde: rgba(184, 134, 59, 0.3);
+  --color-crema-suave: rgba(246, 238, 223, 0.85);
+  --color-grano-claro: rgba(246, 238, 223, 0.025);
+  --color-grano-oscuro: rgba(43, 26, 18, 0.03);
+
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --header-h: 72px;
+  --section-pad: clamp(4rem, 10vw, 7rem);
+  --radius-card: 8px;
+  --radius-btn: 6px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-espresso);
+  color: var(--color-crema);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 8vw, 5.5rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+h3 {
+  font-size: clamp(1.375rem, 3vw, 1.75rem);
+}
+
+h4 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-dorado-claro);
+  outline-offset: 3px;
+}
+
+.section--light :focus-visible {
+  outline-color: var(--color-espresso);
+}
+
+main:focus-visible,
+section[tabindex='-1']:focus-visible {
+  outline-offset: -3px;
+}
+
+section[id] {
+  scroll-margin-top: var(--header-h);
+}
+
+.container {
+  width: min(100% - 2.5rem, 70rem);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section-pad);
+}
+
+.section--light {
+  background:
+    repeating-linear-gradient(0deg, var(--color-grano-oscuro) 0 1px, transparent 1px 4px),
+    var(--color-crema);
+  color: var(--color-espresso);
+}
+
+/* Botones y enlaces con aspecto de botón */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 48px;
+  min-width: 44px;
+  padding: 0.5rem 1.75rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-btn);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn--primary {
+  background: var(--color-dorado);
+  color: var(--color-espresso);
+}
+
+.btn--primary:hover {
+  background: var(--color-dorado-hover);
+}
+
+.btn--whatsapp {
+  min-height: 52px;
+  background: var(--color-dorado-oscuro);
+  color: var(--color-crema);
+}
+
+.btn--whatsapp:hover {
+  background: var(--color-cafe);
+}
+
+.btn__icon {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;
+}
+
+/* Enlace «Saltar al contenido»: fuera de pantalla hasta recibir foco */
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: var(--radius-btn);
+  background: var(--color-dorado);
+  color: var(--color-espresso);
+  font-weight: 600;
+  transform: translateY(-300%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.skip-link:focus-visible {
+  outline-color: var(--color-crema);
+}
+
+.fallback {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+  padding-block: calc(var(--header-h) + 4rem) 4rem;
+}

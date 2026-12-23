@@ -1,0 +1,180 @@
+/* Del grano a la taza.
+   Estado base: los cuatro pasos apilados y visibles (sin JS o con reduced motion).
+   La clase .proceso--pin la añade solo el código de animación. */
+.proceso {
+  background:
+    repeating-linear-gradient(45deg, var(--color-grano-claro) 0 2px, transparent 2px 6px),
+    var(--color-espresso);
+}
+
+.proceso__header {
+  text-align: center;
+}
+
+.proceso__intro {
+  max-width: 48ch;
+  margin: 0.75rem auto 0;
+  color: var(--color-crema-suave);
+}
+
+.proceso__progress {
+  display: none;
+  max-width: 28rem;
+  margin: 1.25rem auto 0;
+}
+
+.proceso__track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-borde);
+  overflow: hidden;
+}
+
+.proceso__fill {
+  display: block;
+  height: 100%;
+  background: var(--color-dorado);
+  transform-origin: left center;
+}
+
+.proceso__marks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.625rem;
+}
+
+.proceso__mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--color-crema);
+  border-radius: 50%;
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.proceso__mark.is-active {
+  background: var(--color-dorado);
+  border-color: var(--color-dorado);
+  color: var(--color-espresso);
+}
+
+.proceso__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  margin-top: 2.5rem;
+}
+
+.proceso__step {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  padding-top: 3rem;
+  border-top: 1px solid var(--color-borde);
+}
+
+.proceso__step:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.proceso__art svg {
+  width: min(100%, 16rem);
+  height: auto;
+  margin-inline: auto;
+}
+
+.proceso__number {
+  display: block;
+  color: var(--color-dorado);
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.proceso__step-title {
+  margin-top: 0.5rem;
+}
+
+.proceso__step-text {
+  max-width: 44ch;
+  margin-top: 0.75rem;
+  color: var(--color-crema-suave);
+  font-size: 1.125rem;
+}
+
+/* Variante con pin: una sola pantalla, pasos superpuestos en la misma celda */
+.proceso--pin {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100svh;
+  padding-block: calc(var(--header-h) + 0.5rem) 1rem;
+}
+
+.proceso--pin .proceso__progress {
+  display: block;
+}
+
+.proceso--pin .proceso__steps {
+  display: grid;
+  gap: 0;
+  margin-top: 1rem;
+}
+
+.proceso--pin .proceso__step {
+  grid-area: 1 / 1;
+  padding-top: 0;
+  border-top: 0;
+  gap: 1rem;
+  text-align: center;
+}
+
+.proceso--pin .proceso__art svg {
+  width: 100%;
+  height: min(30svh, 16rem);
+}
+
+.proceso--pin .proceso__step-title {
+  font-size: 1.375rem;
+}
+
+.proceso--pin .proceso__step-text {
+  margin-inline: auto;
+  font-size: 1rem;
+}
+
+.proceso--pin .proceso__number {
+  font-size: 2rem;
+}
+
+@media (min-width: 768px) {
+  .proceso__step {
+    grid-template-columns: 5fr 6fr;
+    gap: 3rem;
+  }
+
+  .proceso--pin .proceso__step {
+    gap: 3rem;
+    text-align: left;
+  }
+
+  .proceso--pin .proceso__art svg {
+    height: min(45svh, 22rem);
+  }
+
+  .proceso--pin .proceso__step-title {
+    font-size: 1.75rem;
+  }
+
+  .proceso--pin .proceso__step-text {
+    margin-inline: 0;
+    font-size: 1.125rem;
+  }
+
+  .proceso--pin .proceso__number {
+    font-size: 3rem;
+  }
+}
