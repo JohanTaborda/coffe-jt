@@ -1,0 +1,53 @@
+/* Ilustraciones SVG decorativas: el color sale de variables, no de los SVG */
+.illustration {
+  fill: none;
+  stroke: var(--color-crema);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.illustration .ill-gold {
+  stroke: var(--color-dorado);
+}
+
+.illustration .ill-fill {
+  fill: var(--color-dorado);
+}
+
+.illustration .ill-soft {
+  opacity: 0.55;
+}
+
+.illustration .ill-steam {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+/* El vapor solo se mueve si el usuario no pidió reducir el movimiento */
+@media (prefers-reduced-motion: no-preference) {
+  .illustration .ill-steam {
+    animation: steam 6s ease-in-out infinite;
+  }
+
+  .illustration .ill-steam--2 {
+    animation-delay: -2s;
+  }
+
+  .illustration .ill-steam--3 {
+    animation-delay: -4s;
+  }
+}
+
+@keyframes steam {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.95;
+  }
+
+  50% {
+    transform: translateY(-6px);
+    opacity: 0.5;
+  }
+}
